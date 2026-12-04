@@ -51,7 +51,7 @@ class _AuthGateState extends ConsumerState<AuthGate> {
       return Scaffold(
         appBar: AppBar(
           backgroundColor: AppColors.primary,
-          leading: DrawerButton(color: AppColors.border),
+          leading: DrawerButton(color: AppColors.background),
           actions: [
             IconButton(
               onPressed: () {
