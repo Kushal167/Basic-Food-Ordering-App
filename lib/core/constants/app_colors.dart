@@ -2,15 +2,25 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand Colors
-  static const Color primary = Color(0xFF1392CE);
-  static const Color primaryLight = Color(0xFFE8F4FA);
+  static const Color primary = Color(0xFF0A669E);
+  static const Color primaryLight = Color(0xFFA8B4FF);
+
+  // Button and Button Text colors
+  static const Color buttonColor = Color(0xFF0A669E);
+  static const Color buttonTextColor = Colors.white;
+
+  static const Color black = Colors.black;
+
+  // login page fields color
+  static const Color loginFields = Color.fromARGB(255, 223, 227, 230);
+  static const Color loginBackground = Color(0xFF0A669E);
 
   // Backgrounds & Surface
   static const Color background = Color(0xFFF8F9FA);
   static const Color surface = Colors.white;
 
   // Text
-  static const Color textPrimary = Color(0xFF1E293B);
+  static const Color textPrimary = Color(0xFF252943);
   static const Color textSecondary = Color(0xFF64748B);
 
   // Status
