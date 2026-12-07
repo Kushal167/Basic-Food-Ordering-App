@@ -23,6 +23,8 @@ class AppColors {
   static const Color textPrimary = Color(0xFF252943);
   static const Color textSecondary = Color(0xFF64748B);
 
+  static const Color appBarText = Colors.white;
+
   // Status
   static const Color sucess = Color(0xFF22C55E);
   static const Color error = Color(0xFFEF4444);
@@ -30,4 +32,7 @@ class AppColors {
 
   // Border & Dividers
   static const Color border = Color(0xFFE2E8F0);
+
+  // alert (Logout)
+  static const Color alert = Color.fromARGB(255, 250, 44, 44);
 }
