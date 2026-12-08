@@ -2,7 +2,7 @@ class ApiEndpoints {
   // Auth
   static const String login = "/app/setup/Users/login";
 
-  // GET Outlet and Outlet identifier
+  // GET Outlet and Outlet identifier (only those that are open and clocked in are returned)
   static const String takeOrderOutletList =
       "/pos/transaction/Dashboard/TakeOrderOutletList";
 
