@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-
+// model to fetch tables
 class TableModel {
   final int tableId;
   final String tableName;
