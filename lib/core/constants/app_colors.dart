@@ -10,6 +10,7 @@ class AppColors {
   static const Color buttonTextColor = Colors.white;
 
   static const Color black = Colors.black;
+  static const Color white = Colors.white;
 
   // login page fields color
   static const Color loginFields = Color.fromARGB(255, 223, 227, 230);

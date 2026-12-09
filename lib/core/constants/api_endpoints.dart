@@ -22,6 +22,13 @@ class ApiEndpoints {
   // Placing Orders
   static const String orderItem = '/pos/transaction/POSOrdering/OrderItem';
 
+  // Base metadata needed before placing an order (order_type_id, terminal_id)
+  static const String getOrderingBaseData =
+      '/pos/transaction/GetPOSOrderingDetails/GetOrderingBaseData';
+
+  // Calculates bill_split_id & grand_total before GenerateBill
+  static const String prepareBill = '/pos/bill/GetBillDetail/PrepareBill';
+
   // Payment & Settlement (Clear the Tables)
   static const String generateBill = '/pos/bill/Billing/GenerateBill';
   static const String clearWithNc = '/pos/transaction/POSOrdering/ClearNC';
