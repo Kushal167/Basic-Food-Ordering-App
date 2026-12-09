@@ -1,4 +1,5 @@
 import 'package:basic/core/widgets/custom_app_bar.dart';
+import 'package:basic/features/orders/widgets/attendant_sheet.dart';
 // import 'package:basic/features/auth/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,8 @@ import '../providers/tables_provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../menu/screens/menu_screen.dart';
+
+import '../../orders/screens/order_screen.dart';
 
 class TablesScreen extends ConsumerWidget {
   const TablesScreen({super.key});
@@ -122,9 +125,18 @@ class TablesScreen extends ConsumerWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => MenuScreen(table: table)),
+                showAttendantSheet(
+                  context: context,
+                  onSelected: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => table.isOrderProcessing
+                            ? OrderScreen(table: table)
+                            : MenuScreen(table: table),
+                      ),
+                    );
+                  },
                 );
               },
               child: Padding(
