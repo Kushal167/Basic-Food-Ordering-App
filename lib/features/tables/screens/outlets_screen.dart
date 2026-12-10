@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../menu/providers/menu_provider.dart';
+import '../../orders/providers/order_provider.dart';
 import '../providers/tables_provider.dart';
 import 'tables_screen.dart';
 
@@ -27,7 +29,6 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(tablesProvider);
 
-    // if API call fails:
     ref.listen<TableState>(tablesProvider, (previous, next) {
       if (next.errorMessage != null &&
           next.errorMessage != previous?.errorMessage) {
@@ -56,12 +57,10 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
   }
 
   Widget _buildBody(TableState state) {
-    // while loading and outlets are empty show loading
     if (state.isLoading && state.outlets.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // after loading if outlets is empty
     if (state.outlets.isEmpty) {
       return Center(
         child: Column(
@@ -78,7 +77,6 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
       );
     }
 
-    // adding a pull to refresh and showing outlets as cards
     return RefreshIndicator(
       onRefresh: () => ref.read(tablesProvider.notifier).loadOutlets(),
       child: ListView.builder(
@@ -91,7 +89,7 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
             color: AppColors.surface,
             margin: const EdgeInsets.only(bottom: 12),
             child: ListTile(
-              contentPadding: EdgeInsets.symmetric(
+              contentPadding: const EdgeInsets.symmetric(
                 horizontal: 15,
                 vertical: 20,
               ),
@@ -108,10 +106,10 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () {
                 ref.read(tablesProvider.notifier).selectOutlet(outlet);
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (_) => const TablesScreen()),
-                // );
+                ref
+                    .read(orderProvider.notifier)
+                    .loadBaseData(outlet.identifier);
+                ref.read(menuProvider.notifier).loadMenu(outlet.identifier);
                 Navigator.push(
                   context,
                   MaterialPageRoute(
