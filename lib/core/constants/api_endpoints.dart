@@ -26,10 +26,17 @@ class ApiEndpoints {
   static const String getOrderingBaseData =
       '/pos/transaction/GetPOSOrderingDetails/GetOrderingBaseData';
 
-  // Calculates bill_split_id & grand_total before GenerateBill
+  //1
+  // Calculates bill_split_id & grand_total before GenerateBill   [takes outlet_identifier + table_id, calculates tax& discount, creates bill_split_id ]
   static const String prepareBill = '/pos/bill/GetBillDetail/PrepareBill';
 
+  //2
+  // returns rounded payable grand total, sub_total, discount, vat_amount  [takes bill_split_id + outlet_identifier]
+  static const String getSettlementAndPrintBillData =
+      '/pos/bill/Billing/GetSettleAndPrintBillData';
+
+  //3
   // Payment & Settlement (Clear the Tables)
-  static const String generateBill = '/pos/bill/Billing/GenerateBill';
+  static const String generateBill = '/pos/bill/Billing/GenerateBill'; // when this call succeeds the isOccupied == false and tables are free
   static const String clearWithNc = '/pos/transaction/POSOrdering/ClearNC';
 }
