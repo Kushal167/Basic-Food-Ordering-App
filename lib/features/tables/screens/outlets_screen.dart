@@ -108,9 +108,16 @@ class _OutletsScreenState extends ConsumerState<OutletsScreen> {
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () {
                 ref.read(tablesProvider.notifier).selectOutlet(outlet);
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(builder: (_) => const TablesScreen()),
+                // );
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const TablesScreen()),
+                  MaterialPageRoute(
+                    settings: const RouteSettings(name: '/tables'),
+                    builder: (_) => const TablesScreen(),
+                  ),
                 );
               },
             ),
