@@ -99,7 +99,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 }
 
-final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
-  final authRepository = ref.watch(authRepositoryProvider);
-  return AuthNotifier(authRepository);
-});
+// Explicit type breaks the provider cycle:
+// authProvider -> authRepositoryProvider -> dioClientProvider -> authProvider
+final StateNotifierProvider<AuthNotifier, AuthState> authProvider =
+    StateNotifierProvider<AuthNotifier, AuthState>((ref) {
+      final authRepository = ref.watch(authRepositoryProvider);
+      return AuthNotifier(authRepository);
+    });

@@ -81,10 +81,13 @@ class AuthRepository {
   }
 }
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepository(
-    dioClient: ref.watch(dioClientProvider),
-    tokenManager: ref.watch(tokenManagerProvider),
-    serverUrlManager: ref.watch(serverUrlManagerProvider),
-  );
-});
+// Explicit type breaks the provider cycle:
+// authProvider -> authRepositoryProvider -> dioClientProvider -> authProvider
+final Provider<AuthRepository> authRepositoryProvider =
+    Provider<AuthRepository>((ref) {
+      return AuthRepository(
+        dioClient: ref.watch(dioClientProvider),
+        tokenManager: ref.watch(tokenManagerProvider),
+        serverUrlManager: ref.watch(serverUrlManagerProvider),
+      );
+    });
